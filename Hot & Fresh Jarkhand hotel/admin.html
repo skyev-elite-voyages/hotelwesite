@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Hot & Fresh Jharkhand Hotel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF5200;
+            --primary-hover: #e04800;
+            --bg-main: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+        }
+
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-main); margin: 0; padding: 20px; color: var(--text-main); }
+        @keyframes fadeInScale { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .auth-container { width: 100%; max-width: 420px; margin: 60px auto; background: var(--card-bg); padding: 35px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08); border: 1px solid var(--border); }
+        .auth-container h2 { text-align: center; color: var(--primary); margin-bottom: 25px; font-weight: 800; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+        .form-control { width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 8px; outline: none; font-size: 14px; box-sizing: border-box; background: #FAFAFA; }
+        .form-control:focus { border-color: var(--primary); background: #FFF; }
+        .auth-btn { width: 100%; padding: 13px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 15px; }
+
+        .dashboard { width: 100%; max-width: 1250px; margin: 0 auto; background: var(--card-bg); padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); display: none; animation: fadeInScale 0.4s ease forwards; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 20px; margin-bottom: 25px; }
+
+        /* Slide-out Analytics Sales Drawer */
+        .drawer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(3px); display: none; z-index: 999; }
+        .sales-drawer { position: fixed; top: 0; right: -400px; width: 350px; height: 100%; background: white; box-shadow: -5px 0 25px rgba(0,0,0,0.1); z-index: 1000; transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1); padding: 25px; box-sizing: border-box; display: flex; flex-direction: column; }
+        .sales-drawer.open { right: 0; }
+        .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 15px; margin-bottom: 20px; }
+
+        .stat-card { background: #F8FAFC; padding: 18px; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .stat-icon { width: 45px; height: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: white; }
+        .stat-info h4 { margin: 0 0 4px 0; font-size: 12px; color: var(--text-muted); }
+        .stat-info span { font-size: 18px; font-weight: 800; color: var(--text-main); }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
+        th { background: var(--primary); color: white; font-weight: 700; }
+        tbody tr:hover { background: #F8FAFC; }
+
+        .status-select { padding: 8px 12px; border-radius: 8px; border: 2px solid var(--border); font-weight: 700; cursor: pointer; outline: none; background: white; }
+        .badge-live { background: #DCFCE7; color: #16A34A; padding: 6px 14px; border-radius: 20px; font-weight: 800; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+
+        .btn-action { background: #EF4444; color: white; border: none; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+        .btn-secondary { background: #475569; }
+        .btn-sales { background: #10B981; color: white; border: none; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; }
+
+        #toastBox { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #1E293B; color: white; padding: 14px 24px; border-radius: 12px; font-weight: 700; z-index: 9999; transition: 0.4s; opacity: 0; display: flex; gap: 10px; }
+        #toastBox.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN CONTAINER -->
+    <div id="authWrapper">
+        <div id="loginCard" class="auth-container">
+            <h2><i class="fas fa-lock"></i> Admin Login</h2>
+            <div class="form-group"><label>Username or Gmail</label><input type="text" id="loginUser" class="form-control" placeholder="Enter username or email"></div>
+            <div class="form-group"><label>Password</label><input type="password" id="loginPass" class="form-control" placeholder="Enter password"></div>
+            <button class="auth-btn" onclick="handleLogin()">Login Securely</button>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard" id="adminDashboard">
+        <div class="header">
+            <div>
+                <h2 style="margin: 0;"><i class="fas fa-utensils" style="color: var(--primary);"></i> Admin Panel & Control</h2>
+                <span id="loggedInUserText" style="font-size: 12px; color: var(--text-muted); font-weight: 700;"></span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <button class="btn-sales" onclick="toggleSalesDrawer()"><i class="fas fa-chart-pie"></i> Sales Report</button>
+                <button class="btn-action btn-secondary" onclick="handleLogout()"><i class="fas fa-right-from-bracket"></i></button>
+                <button class="btn-action" onclick="clearAllOrders()"><i class="fas fa-trash"></i></button>
+                <span class="badge-live"><i class="fas fa-circle" style="font-size: 8px;"></i> Live</span>
+            </div>
+        </div>
+
+        <!-- 🌟 Restaurant Status Control Widget (Restored) -->
+        <div style="background: #F8FAFC; padding: 15px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h4 style="margin: 0 0 4px 0; color: var(--text-main);"><i class="fas fa-store"></i> Restaurant Status Control</h4>
+                <span id="currentStatusText" style="font-size: 12px; font-weight: 700; color: #16A34A;">Checking...</span>
+            </div>
+            <div>
+                <select id="restaurantMode" class="status-select" onchange="updateRestaurantMode()">
+                    <option value="auto">🤖 Auto (10:00 AM - 10:30 PM)</option>
+                    <option value="manual_open">🟢 Force Open (Manual)</option>
+                    <option value="manual_closed">🔴 Force Closed (Manual)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 🌟 AI & Customer Support Queries Section (New Feature) -->
+        <div style="margin-bottom: 30px;">
+            <h3 style="margin-bottom: 10px; color:var(--primary);"><i class="fas fa-robot"></i> AI Support & Direct Call Alerts</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Customer</th>
+                        <th>Query</th>
+                        <th>AI Response</th>
+                        <th>Support Status</th>
+                    </tr>
+                </thead>
+                <tbody id="supportQueriesTable">
+                    <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No support queries yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 🌟 Live Orders & Cooking Instructions Table (Restored & Enhanced) -->
+        <h3 style="margin-bottom: 10px; color:var(--primary);"><i class="fas fa-box-open"></i> Live Orders & Cooking Instructions</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID & Time</th>
+                    <th>Customer Name</th>
+                    <th>Phone & Address</th>
+                    <th>🍳 Cooking Instructions</th>
+                    <th>Grand Total</th>
+                    <th>Payment Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="liveOrdersTable">
+                <tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 30px;">No orders yet.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 🌟 Slide-out Analytics Drawer for Sales (Restored) -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleSalesDrawer()"></div>
+    <div class="sales-drawer" id="salesDrawer">
+        <div class="drawer-header">
+            <h3 style="margin:0; color:var(--primary);"><i class="fas fa-wallet"></i> Payment & Sales</h3>
+            <i class="fas fa-xmark" style="cursor:pointer; font-size:18px;" onclick="toggleSalesDrawer()"></i>
+        </div>
+        <div style="flex-grow:1; overflow-y:auto; margin-top:15px;">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #3B82F6;"><i class="fas fa-money-bill-wave"></i></div>
+                <div class="stat-info">
+                    <h4>Cash Collected (COD)</h4>
+                    <span id="cashSalesTotal">₹0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #8B5CF6;"><i class="fas fa-qrcode"></i></div>
+                <div class="stat-info">
+                    <h4>Online Collected (UPI)</h4>
+                    <span id="onlineSalesTotal">₹0</span>
+                </div>
+            </div>
+            <div class="stat-card" style="background: #ECFDF5; border-color: #A7F3D0;">
+                <div class="stat-icon" style="background: #10B981;"><i class="fas fa-coins"></i></div>
+                <div class="stat-info">
+                    <h4>Total Revenue (Sum)</h4>
+                    <span id="grandSalesTotal" style="color: #059669;">₹0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastBox"><i class="fas fa-circle-check" style="color: #10B981;"></i><span id="toastText">Done</span></div>
+
+<script>
+    function showToast(message) {
+        const toast = document.getElementById('toastBox');
+        document.getElementById('toastText').innerText = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function toggleSalesDrawer() {
+        document.getElementById('salesDrawer').classList.toggle('open');
+        document.getElementById('drawerOverlay').style.display = document.getElementById('salesDrawer').classList.contains('open') ? 'block' : 'none';
+    }
+
+    function handleLogin() {
+        const inputId = document.getElementById('loginUser').value.trim();
+        const pass = document.getElementById('loginPass').value.trim();
+        if(inputId === 'Sourabh kumar' && pass === 'sourabh90@') {
+            localStorage.setItem('current_Sourabh kumar', inputId);
+            openDashboard(inputId);
+            showToast('Login successful!');
+        } else { showToast('Invalid credentials! (please enter correct username and password)'); }
+    }
+
+    function openDashboard(username) {
+        document.getElementById('authWrapper').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        document.getElementById('loggedInUserText').innerText = `Admin: ${username}`;
+        loadAdminOrders();
+        loadSupportQueries();
+        loadRestaurantStatus();
+    }
+
+    function handleLogout() { 
+        localStorage.removeItem('current_admin'); 
+        location.reload();
+    }
+
+    window.onload = function() {
+        if(localStorage.getItem('current_admin')) openDashboard(localStorage.getItem('current_admin'));
+    }
+
+    function loadSupportQueries() {
+        let chats = JSON.parse(localStorage.getItem('jh_support_chats') || '[]');
+        const tbody = document.getElementById('supportQueriesTable');
+        if(chats.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No support queries yet.</td></tr>`;
+            return;
+        }
+        let html = '';
+        chats.forEach(c => {
+            let badge = c.needsCall ? '<span style="background:#FEE2E2; color:#DC2626; padding:4px 8px; border-radius:6px; font-weight:bold;">⚠️ Needs Direct Call</span>' : '<span style="background:#DCFCE7; color:#16A34A; padding:4px 8px; border-radius:6px; font-weight:bold;">🤖 Handled by AI</span>';
+            html += `<tr><td>${c.time}</td><td><b>${c.sender}</b></td><td>${c.message}</td><td>${c.aiReply}</td><td>${badge}</td></tr>`;
+        });
+        tbody.innerHTML = html;
+    }
+
+    function loadAdminOrders() {
+        let history = JSON.parse(localStorage.getItem('jh_history') || '[]');
+        const tbody = document.getElementById('liveOrdersTable');
+        let cashTotal = 0, onlineTotal = 0;
+
+        if (history.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 30px;">No orders yet.</td></tr>`;
+            document.getElementById('cashSalesTotal').innerText = `₹0`;
+            document.getElementById('onlineSalesTotal').innerText = `₹0`;
+            document.getElementById('grandSalesTotal').innerText = `₹0`;
+            return;
+        }
+
+        let html = '';
+        history.forEach((order, index) => {
+            let isPaid = (order.paymentType === 'UPI' || order.status === 'Delivered');
+            if (isPaid) {
+                if (order.paymentType === 'COD') cashTotal += Number(order.grandTotal);
+                else onlineTotal += Number(order.grandTotal);
+            }
+
+            html += `
+                <tr>
+                    <td><strong>${order.orderId}</strong><br><span style="font-size: 11px; color: var(--text-muted);">${order.timestamp}</span></td>
+                    <td><b>${order.customer.name}</b></td>
+                    <td>${order.customer.phone}<br><small>${order.customer.address}</small></td>
+                    <td style="color: #D97706; font-weight: 700;">${order.instructions || 'None'}</td>
+                    <td style="color: var(--primary); font-weight: 800;">₹${order.grandTotal}</td>
+                    <td><span style="background: #EFF6FF; color: #2563EB; padding: 4px 8px; border-radius: 6px; font-weight: 700; font-size: 12px;">${order.paymentType || 'COD'}</span></td>
+                    <td>
+                        <select class="status-select" onchange="updateOrderStatus(${index}, this.value)">
+                            <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>⏳ Pending</option>
+                            <option value="Preparing" ${order.status === 'Preparing' ? 'selected' : ''}>🍳 Preparing</option>
+                            <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>✅ Delivered</option>
+                        </select>
+                    </td>
+                </tr>
+            `;
+        });
+
+        tbody.innerHTML = html;
+        document.getElementById('cashSalesTotal').innerText = `₹${cashTotal}`;
+        document.getElementById('onlineSalesTotal').innerText = `₹${onlineTotal}`;
+        document.getElementById('grandSalesTotal').innerText = `₹${cashTotal + onlineTotal}`;
+    }
+
+    function updateOrderStatus(index, newStatus) {
+        let history = JSON.parse(localStorage.getItem('jh_history') || '[]');
+        if(history[index]) {
+            history[index].status = newStatus;
+            localStorage.setItem('jh_history', JSON.stringify(history));
+            loadAdminOrders();
+            showToast(`Order #${history[index].orderId} updated to ${newStatus}`);
+        }
+    }
+
+    function clearAllOrders() {
+        if(confirm("Delete all orders?")) { 
+            localStorage.removeItem('jh_history'); 
+            loadAdminOrders();
+            showToast('All orders cleared successfully!');
+        }
+    }
+
+    function loadRestaurantStatus() {
+        let settings = JSON.parse(localStorage.getItem('restaurant_settings') || '{"mode": "auto"}');
+        const selectElem = document.getElementById('restaurantMode');
+        if (selectElem) selectElem.value = settings.mode;
+        checkActualStatus(settings);
+    }
+
+    function updateRestaurantMode() {
+        const mode = document.getElementById('restaurantMode').value;
+        localStorage.setItem('restaurant_settings', JSON.stringify({ mode: mode }));
+        checkActualStatus({ mode: mode });
+        showToast('Restaurant status updated!');
+    }
+
+    function checkActualStatus(settings) {
+        const statusText = document.getElementById('currentStatusText');
+        if (!statusText) return;
+        let isOpen = settings.mode === 'manual_open' || (settings.mode !== 'manual_closed' && new Date().getHours() >= 10);
+        statusText.innerHTML = isOpen ? "🟢 Status: OPEN (Accepting Orders)" : "🔴 Status: CLOSED";
+        statusText.style.color = isOpen ? "#16A34A" : "#DC2626";
+    }
+
+    setInterval(() => { 
+        if(localStorage.getItem('current_admin')) {
+            loadAdminOrders();
+            loadSupportQueries();
+        } 
+    }, 2000);
+</script>
+
+</body>
+</html>

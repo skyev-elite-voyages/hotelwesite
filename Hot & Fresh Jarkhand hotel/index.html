@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hot & Fresh Jharkhand Hotel | Online Food Ordering System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Yatra+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        @media (max-width: 768px) {
+    /* मोबाइल स्क्रीन पर ऊपर दिए गए 'Orders' और 'Login' बटन को छुपाने के लिए */
+    header .history-btn, 
+    header .nav-btn-item {
+        display: none !important;
+    }
+}
+        /* 🌟 Right Side Floating Panel Styles */
+.right-sidebar-nav {
+    position: fixed;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 10px;
+    z-index: 95;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.right-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    gap: 2px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.right-nav-item i {
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    background: var(--bg-main);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+}
+
+.right-nav-item:hover i, .right-nav-item.active i {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* मोबाइल और डेस्कटॉप दोनों पर राइट साइड में यह फिक्स रहेगा */
+@media (max-width: 768px) {
+    .right-sidebar-nav {
+        right: 10px;
+        padding: 10px 6px;
+        gap: 10px;
+    }
+    .right-nav-item i {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+    }
+}
+        :root {
+            --primary: #FF5200;
+            --primary-dark: #D93B00;
+            --primary-light: #FFF2EC;
+            --primary-gradient: linear-gradient(135deg, #FF5200 0%, #FF7A00 100%);
+            --secondary: #111827;
+            --accent-veg: #16A34A;
+            --accent-nonveg: #DC2626;
+            --accent-egg: #D97706;
+            --bg-main: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --radius-md: 14px;
+            --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.5; overflow-x: hidden; padding-bottom: 90px; }
+
+        .top-ticker { background: linear-gradient(90deg, #D93B00, #FF5200); color: #FFFFFF; padding: 8px 16px; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .ticker-text { display: flex; align-items: center; gap: 8px; }
+        .pulse-dot { width: 8px; height: 8px; background: #4ADE80; border-radius: 50%; display: inline-block; }
+        .ticker-contacts { display: flex; align-items: center; gap: 12px; }
+        .ticker-contacts a { color: #FFFFFF; text-decoration: none; background: rgba(255, 255, 255, 0.2); padding: 3px 10px; border-radius: 20px; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; }
+
+        header { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); position: sticky; top: 37px; z-index: 90; box-shadow: var(--shadow-sm); }
+        .navbar { max-width: 1280px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .brand-box { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+        .brand-logo { width: 46px; height: 46px; background: var(--primary-gradient); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; }
+        .brand-info h1 { font-size: 19px; font-weight: 800; color: var(--secondary); line-height: 1.1; }
+        .brand-info h1 span { color: var(--primary); }
+        .brand-info p { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+        .nav-buttons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .history-btn, .nav-btn-item { background: var(--bg-main); color: var(--text-main); border: 1px solid var(--border-color); padding: 9px 15px; border-radius: 30px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .cart-trigger-btn { background: var(--primary-gradient); color: white; border: none; padding: 10px 18px; border-radius: 30px; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(255, 82, 0, 0.3); }
+        .cart-badge { background: #FFFFFF; color: var(--primary); font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 12px; }
+
+        .hero { background: linear-gradient(135deg, #0F172A 0%, #2A170F 60%, #1A0D08 100%); color: white; padding: 40px 20px 50px; }
+        .hero-container { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
+        .hero-heading { font-size: 36px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+        .hero-heading span { background: linear-gradient(90deg, #FF7A00, #FFB074); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtext { color: #CBD5E1; font-size: 15px; line-height: 1.6; margin-bottom: 24px; max-width: 520px; }
+        .btn-action-phone { background: var(--primary-gradient); color: white; text-decoration: none; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-action-wa { background: #25D366; color: white; text-decoration: none; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+
+        .controls-sticky-bar { background: #FFFFFF; border-bottom: 1px solid var(--border-color); position: sticky; top: 104px; z-index: 80; padding: 14px 20px; }
+        .controls-wrapper { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .search-diet-row { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .search-box { position: relative; flex: 1; min-width: 260px; }
+        .search-box i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-input { width: 100%; padding: 10px 14px 10px 38px; border: 1.5px solid var(--border-color); border-radius: 12px; font-size: 14px; background: var(--bg-main); outline: none; }
+        
+        .diet-toggle-group { display: flex; gap: 6px; background: var(--bg-main); padding: 4px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .diet-btn { border: none; background: transparent; padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+        .diet-btn.active { background: #FFFFFF; color: var(--text-main); font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+        .indicator { width: 12px; height: 12px; border-radius: 3px; display: inline-block; position: relative; }
+        .indicator.veg { border: 1.5px solid var(--accent-veg); } .indicator.veg::after { content: ''; position: absolute; width: 5px; height: 5px; background: var(--accent-veg); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .indicator.nonveg { border: 1.5px solid var(--accent-nonveg); } .indicator.nonveg::after { content: ''; position: absolute; width: 5px; height: 5px; background: var(--accent-nonveg); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .indicator.egg { border: 1.5px solid var(--accent-egg); } .indicator.egg::after { content: ''; position: absolute; width: 5px; height: 5px; background: var(--accent-egg); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+        .category-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+        .category-strip::-webkit-scrollbar { display: none; }
+        .cat-chip { background: #FFFFFF; border: 1px solid var(--border-color); padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .cat-chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+        .menu-container { max-width: 1280px; margin: 28px auto; padding: 0 20px; }
+        .category-section { margin-bottom: 40px; scroll-margin-top: 240px; }
+        .category-title-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; margin-bottom: 16px; border-bottom: 2px solid var(--border-color); }
+        .category-title-bar h2 { font-size: 20px; font-weight: 800; color: var(--secondary); display: flex; align-items: center; gap: 8px; }
+        .item-count-badge { font-size: 12px; font-weight: 700; background: var(--primary-light); color: var(--primary); padding: 3px 10px; border-radius: 12px; }
+
+        .food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+        .food-card { background: #FFFFFF; border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-sm); }
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+        .item-name { font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        .pricing-box { background: var(--bg-main); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .price-col { display: flex; flex-direction: column; }
+        .portion-name { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        .portion-price { font-size: 15px; font-weight: 800; color: var(--text-main); }
+        .card-btns-row { display: flex; gap: 8px; }
+        .btn-add-item { flex: 1; background: #FFFFFF; border: 1.5px solid var(--primary); color: var(--primary); padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-add-item:hover { background: var(--primary); color: #FFFFFF; }
+
+        /* Cart & Checkout */
+        .drawer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .drawer-overlay.active { opacity: 1; visibility: visible; }
+        .cart-drawer { position: fixed; top: 0; right: -450px; width: 100%; max-width: 430px; height: 100%; background: #FFFFFF; z-index: 1010; box-shadow: -10px 0 30px rgba(0,0,0,0.2); display: flex; flex-direction: column; transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        .cart-drawer.active { right: 0; }
+        .drawer-header { padding: 16px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; }
+        .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+        
+        .cart-item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border-color); }
+        .qty-stepper { display: flex; align-items: center; gap: 8px; background: var(--bg-main); padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .qty-btn { background: none; border: none; font-size: 14px; font-weight: 800; color: var(--primary); cursor: pointer; }
+
+        .checkout-form-section { background: var(--bg-main); border-radius: 12px; padding: 14px; border: 1px solid var(--border-color); }
+        .form-group { margin-bottom: 10px; }
+        .form-group label { display: block; font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
+        .form-control { width: 100%; padding: 9px 12px; font-size: 13px; border: 1.5px solid var(--border-color); border-radius: 8px; outline: none; background: #FFFFFF; }
+        .order-type-chips, .payment-type-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .chip-option { background: #FFFFFF; border: 1.5px solid var(--border-color); padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .chip-option.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+
+        .drawer-footer { padding: 16px 20px; background: #FFFFFF; border-top: 1px solid var(--border-color); }
+        .bill-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+        .bill-row.total { font-size: 17px; font-weight: 800; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color); }
+
+        /* Mobile Bottom Bar */
+        .mobile-bottom-bar { position: fixed; bottom: 16px; left: 16px; right: 16px; background: #0F172A; color: white; padding: 12px 18px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); z-index: 85; display: none; justify-content: space-between; align-items: center; }
+        .mobile-view-btn { background: var(--primary-gradient); color: white; border: none; padding: 9px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+
+        /* Modals & Support */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .auth-modal-box { background: white; width: 100%; max-width: 420px; padding: 25px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); }
+        
+        .support-float-btn { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 10px 25px rgba(37,211,102,0.4); cursor: pointer; z-index: 95; }
+        .support-modal { position: fixed; bottom: 90px; right: 20px; width: 340px; background: white; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); z-index: 100; display: none; flex-direction: column; overflow: hidden; border: 1px solid var(--border-color); }
+        .support-modal.active { display: flex; }
+        .support-header { background: var(--secondary); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .support-body { padding: 15px; max-height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #F8FAFC; }
+        .support-footer { padding: 12px; background: white; border-top: 1px solid var(--border-color); display: flex; gap: 8px; }
+        .support-input { flex: 1; padding: 9px; border: 1px solid var(--border-color); border-radius: 8px; outline: none; font-size: 13px; }
+        .support-send-btn { background: var(--primary); color: white; border: none; padding: 0 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+        .toast-notification { position: fixed; top: 20px; right: 20px; background: #0F172A; color: white; padding: 12px 20px; border-radius: 12px; font-size: 13px; font-weight: 700; z-index: 9999; transform: translateY(-80px); opacity: 0; transition: var(--transition); display: flex; align-items: center; gap: 10px; }
+        .toast-notification.active { transform: translateY(0); opacity: 1; }
+
+        @media (max-width: 768px) { .mobile-bottom-bar { display: flex; } }
+    </style>
+</head>
+<body>
+    <!-- 📱 Right Side Navigation Panel -->
+<div class="right-sidebar-nav">
+    <button class="right-nav-item" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" title="Home">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+    </button>
+    <button class="right-nav-item" onclick="openOrderHistoryModal()" title="Orders">
+        <i class="fas fa-clock-rotate-left"></i>
+        <span>Orders</span>
+    </button>
+    <button class="right-nav-item" onclick="toggleSupportModal()" title="Support">
+        <i class="fas fa-headset"></i>
+        <span>Support</span>
+    </button>
+    <button class="right-nav-item" onclick="toggleCartDrawer()" title="Cart">
+        <i class="fas fa-shopping-bag"></i>
+        <span>Cart</span>
+    </button>
+</div>
+
+    <div class="top-ticker" id="restaurantTicker">
+        <div class="ticker-text">
+            <span class="pulse-dot" style="background:#4ADE80;"></span>
+            <span><strong>Kitchen Open & Delivering Hot & Fresh!</strong> खाना एवं नाश्ता का उत्तम प्रबंध है।</span>
+        </div>
+        <div class="ticker-contacts">
+            <a href="tel:9386166660"><i class="fas fa-phone-alt"></i> 9386166660</a>
+            <a href="tel:9430363111"><i class="fas fa-phone-alt"></i> 9430363111</a>
+        </div>
+    </div>
+
+    <header>
+        <div id="restaurantClosedBanner" style="display: none; background: #FEE2E2; color: #DC2626; padding: 12px; text-align: center; font-weight: 700; font-size: 14px; border-bottom: 1px solid #FCA5A5;">
+            🔴 Restaurant is currently Closed! (Timing: 10:00 AM - 10:30 PM). You cannot place orders right now.
+        </div>
+        <div class="navbar">
+            <a href="#" class="brand-box">
+                <div class="brand-logo"><i class="fas fa-utensils"></i></div>
+                <div class="brand-info">
+                    <h1>HOT & FRESH <span>JHARKHAND HOTEL</span></h1>
+                    <p>Veg & Non-Veg Multi Cuisine Restaurant</p>
+                </div>
+            </a>
+            <div class="nav-buttons">
+                <button class="nav-btn-item" onclick="toggleSupportModal()"><i class="fas fa-headset"></i> AI Support</button>
+                <button class="nav-btn-item" id="navAuthBtn" onclick="openAuthModal()"><i class="fas fa-user"></i> Login</button>
+                <button class="history-btn" onclick="openOrderHistoryModal()"><i class="fas fa-clock-rotate-left"></i> Orders</button>
+                <button class="cart-trigger-btn" onclick="toggleCartDrawer()">
+                    <i class="fas fa-shopping-bag"></i> Cart <span class="cart-badge" id="navCartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div>
+                <h1 class="hero-heading">स्वादिष्ट, ताज़ा और लाजवाब <br><span>गरमा-गरम खाना</span> सीधे आपके घर!</h1>
+                <p class="hero-subtext">Special Thali, Biryani, Desi Dehati Chicken, Handi Mutton, Chowmein, Rolls, Manchurian & Gravy Specials.</p>
+                <div style="display:flex; gap:12px;">
+                    <a href="tel:9386166660" class="btn-action-phone"><i class="fas fa-phone-volume"></i> 9386166660</a>
+                    <a href="https://wa.me/919386166660" target="_blank" class="btn-action-wa"><i class="fab fa-whatsapp"></i> WhatsApp Order</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="controls-sticky-bar">
+        <div class="controls-wrapper">
+            <div class="search-diet-row">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search dishes (e.g. Biryani, Chicken, Paneer)..." onkeyup="handleSearchFilter()">
+                </div>
+                <div class="diet-toggle-group">
+                    <button class="diet-btn active" onclick="setDietFilter('all', this)">All</button>
+                    <button class="diet-btn" onclick="setDietFilter('veg', this)"><span class="indicator veg"></span> Veg</button>
+                    <button class="diet-btn" onclick="setDietFilter('nonveg', this)"><span class="indicator nonveg"></span> Non-Veg</button>
+                </div>
+            </div>
+            <div class="category-strip" id="categoryStrip"></div>
+        </div>
+    </section>
+
+    <main class="menu-container" id="menuFoodContainer"></main>
+
+    <!-- AI Support Widget -->
+    <div class="support-float-btn" onclick="toggleSupportModal()"><i class="fas fa-headset"></i></div>
+    <div class="support-modal" id="supportModal">
+        <div class="support-header">
+            <h4 style="margin:0; font-size:14px;"><i class="fas fa-robot"></i> AI Support Assistant</h4>
+            <i class="fas fa-xmark" style="cursor:pointer;" onclick="toggleSupportModal()"></i>
+        </div>
+        <div class="support-body" id="supportChatBody">
+            <div style="background:white; padding:10px; border-radius:8px; font-size:12px; border:1px solid var(--border-color);">
+                नमस्ते! 😊 मैं आपका AI असिस्टेंट हूँ। आर्डर या डिलीवरी से जुड़ा कोई सवाल पूछें।
+            </div>
+        </div>
+        <div class="support-footer">
+            <input type="text" id="supportMsgInput" class="support-input" placeholder="Ask AI anything...">
+            <button class="support-send-btn" onclick="sendAiSupportQuery()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="authModal">
+        <div class="auth-modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h3 id="authTitle" style="color:var(--primary); font-size:18px;">Customer Login</h3>
+                <i class="fas fa-xmark" style="cursor:pointer;" onclick="closeAuthModal()"></i>
+            </div>
+            <div id="loginFormSection">
+                <div class="form-group"><label>Mobile Number</label><input type="text" id="loginInputId" class="form-control" placeholder="Phone number"></div>
+                <div class="form-group"><label>Password</label><input type="password" id="loginInputPass" class="form-control" placeholder="Password"></div>
+                <button class="auth-submit-btn" onclick="handleCustomerLogin()" style="width:100%; background:var(--primary); color:white; border:none; padding:11px; border-radius:8px; font-weight:800; cursor:pointer; margin-top:10px;">Login</button>
+                <p style="text-align:center; font-size:12px; margin-top:10px;">New User? <span style="color:var(--primary); font-weight:bold; cursor:pointer;" onclick="switchAuthMode('register')">Register</span></p>
+            </div>
+            <div id="registerFormSection" style="display:none;">
+                <div class="form-group"><label>Full Name</label><input type="text" id="regName" class="form-control" placeholder="Name"></div>
+                <div class="form-group"><label>Mobile Number</label><input type="tel" id="regPhone" class="form-control" placeholder="Phone"></div>
+                <div class="form-group"><label>Password</label><input type="password" id="regPass" class="form-control" placeholder="Password"></div>
+                <button class="auth-submit-btn" onclick="handleCustomerRegister()" style="width:100%; background:var(--primary); color:white; border:none; padding:11px; border-radius:8px; font-weight:800; cursor:pointer; margin-top:10px;">Register</button>
+                <p style="text-align:center; font-size:12px; margin-top:10px;">Already registered? <span style="color:var(--primary); font-weight:bold; cursor:pointer;" onclick="switchAuthMode('login')">Login</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCartDrawer()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3><i class="fas fa-shopping-basket" style="color:var(--primary);"></i> Your Order Cart</h3>
+            <button onclick="toggleCartDrawer()" style="background:none; border:none; font-size:18px; cursor:pointer;"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-body" id="cartDrawerBody"></div>
+        <div class="drawer-footer" id="cartDrawerFooter" style="display: none;">
+            <div class="bill-row"><span>Subtotal:</span><span id="billSubtotal">₹0</span></div>
+            <div class="bill-row"><span>Delivery:</span><span style="color:var(--accent-veg); font-weight:800;">FREE</span></div>
+            <div class="bill-row total"><span>To Pay:</span><span id="billGrandTotal" style="color:var(--primary);">₹0</span></div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+                <button onclick="processOrder('whatsapp')" style="width:100%; background:#25D366; color:white; border:none; padding:12px; border-radius:10px; font-weight:800; cursor:pointer;">
+                    <i class="fab fa-whatsapp"></i> Order & Send on WhatsApp
+                </button>
+                <button onclick="processOrder('system')" style="width:100%; background:var(--primary-gradient); color:white; border:none; padding:12px; border-radius:10px; font-weight:800; cursor:pointer;">
+                    <i class="fas fa-receipt"></i> Place Order & Generate Bill
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Digital Invoice Modal -->
+    <div class="modal-overlay" id="invoiceModal">
+        <div class="auth-modal-box" style="max-width:480px; max-height:90vh; overflow-y:auto;">
+            <h3 style="color:#16A34A; text-align:center; margin-bottom:10px;"><i class="fas fa-check-circle"></i> Order Confirmed!</h3>
+            <div id="invoiceMeta" style="font-size:12px; background:var(--bg-main); padding:10px; border-radius:8px; margin-bottom:10px;"></div>
+            <table style="width:100%; border-collapse:collapse; font-size:12px; margin-bottom:10px;">
+                <thead><tr><th>Item</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Price</th></tr></thead>
+                <tbody id="invoiceTableBody"></tbody>
+            </table>
+            <div style="text-align:right; font-weight:800; font-size:15px; margin-bottom:14px;">Total: <span id="invoiceGrandTotal" style="color:var(--primary);">₹0</span></div>
+            <div style="background:#FFF7ED; border:1px solid #FFEDD5; border-radius:10px; padding:12px; text-align:center; margin-bottom:14px;">
+                <h4 style="font-size:12px; font-weight:800; color:#C2410C; margin-bottom:6px;">Scan & Pay via UPI</h4>
+                <div id="dynamicUpiQr" style="display:flex; justify-content:center;"></div>
+            </div>
+            <button onclick="closeInvoiceModal()" style="width:100%; background:var(--primary); color:white; border:none; padding:10px; border-radius:8px; font-weight:800; cursor:pointer;">Done</button>
+        </div>
+    </div>
+
+    <!-- Order History Modal -->
+    <div class="modal-overlay" id="historyModal">
+        <div class="auth-modal-box" style="max-width:450px; max-height:90vh; overflow-y:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="font-size:16px; color:var(--primary);"><i class="fas fa-clock-rotate-left"></i> Previous Orders</h3>
+                <i class="fas fa-xmark" style="cursor:pointer;" onclick="closeOrderHistoryModal()"></i>
+            </div>
+            <div id="orderHistoryContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+    </div>
+
+    <!-- Mobile Floating Cart Bar -->
+    <div class="mobile-bottom-bar" id="mobileBottomBar">
+        <div>
+            <span style="font-size:11px; color:#94A3B8;" id="mobileBarItems">0 Items</span>
+            <span style="font-size:16px; font-weight:800;" id="mobileBarTotal">₹0</span>
+        </div>
+        <button class="mobile-view-btn" onclick="toggleCartDrawer()">View Cart <i class="fas fa-arrow-right"></i></button>
+    </div>
+
+    <div class="toast-notification" id="toastBox"><span id="toastMessage">Done</span></div>
+
+    <!-- Firebase & Application Script -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script>
+        // ✅ FULL MENU WITHOUT KABAB AND MOMO (Restored from Menu Photos)
+        const FULL_MENU = [
+            {
+                category: "Veg Thali, Roti & Indian Breads", id: "thali-breads", icon: "fa-bowl-rice",
+                items: [
+                    { name: "Special Veg Thali", type: "veg", prices: [{ portion: "Single", price: 110 }] },
+                    { name: "Veg Thali", type: "veg", prices: [{ portion: "Single", price: 60 }] },
+                    { name: "Roti Sabji (4 Pcs)", type: "veg", prices: [{ portion: "Single", price: 70 }] },
+                    { name: "Sabji", type: "veg", prices: [{ portion: "Half", price: 30 }, { portion: "Full", price: 50 }] },
+                    { name: "Papad Fry", type: "veg", prices: [{ portion: "Half", price: 15 }, { portion: "Full", price: 30 }] },
+                    { name: "Tawa Roti", type: "veg", prices: [{ portion: "1 Pc", price: 10 }] },
+                    { name: "Lachha Paratha", type: "veg", prices: [{ portion: "1 Pc", price: 20 }] },
+                    { name: "Plain Paratha", type: "veg", prices: [{ portion: "1 Pc", price: 15 }] },
+                    { name: "Steam Rice", type: "veg", prices: [{ portion: "Half", price: 30 }, { portion: "Full", price: 50 }] },
+                    { name: "Jira Rice", type: "veg", prices: [{ portion: "Half", price: 60 }, { portion: "Full", price: 110 }] },
+                    { name: "Dal Fry", type: "veg", prices: [{ portion: "Half", price: 30 }, { portion: "Full", price: 50 }] },
+                    { name: "Tea", type: "veg", prices: [{ portion: "Cup", price: 10 }] },
+                    { name: "Coffee", type: "veg", prices: [{ portion: "Cup", price: 30 }] },
+                    { name: "Lassi", type: "veg", prices: [{ portion: "Glass", price: 40 }] },
+                    { name: "Banana Shake", type: "veg", prices: [{ portion: "Glass", price: 50 }] },
+                    { name: "Mango Shake", type: "veg", prices: [{ portion: "Glass", price: 50 }] }
+                ]
+            },
+            {
+                category: "Biryani Specials", id: "biryani", icon: "fa-fire",
+                items: [
+                    { name: "Mutton Biryani", type: "nonveg", prices: [{ portion: "Half", price: 110 }, { portion: "Full", price: 210 }] },
+                    { name: "Chicken Biryani", type: "nonveg", prices: [{ portion: "Half", price: 90 }, { portion: "Full", price: 160 }] },
+                    { name: "Egg Biryani", type: "egg", prices: [{ portion: "Half", price: 80 }, { portion: "Full", price: 150 }] },
+                    { name: "Veg Biryani", type: "veg", prices: [{ portion: "Half", price: 80 }, { portion: "Full", price: 150 }] },
+                    { name: "Jira Rice", type: "veg", prices: [{ portion: "Half", price: 60 }, { portion: "Full", price: 110 }] }
+                ]
+            },
+            {
+                category: "Mutton Specials", id: "mutton-special", icon: "fa-drumstick-bite",
+                items: [
+                    { name: "Mutton (2 Pcs)", type: "nonveg", prices: [{ portion: "Single", price: 140 }] },
+                    { name: "Mutton Curry (2 Pcs) Rice", type: "nonveg", prices: [{ portion: "Single", price: 170 }] },
+                    { name: "Mutton Curry (2 Pcs) Roti (4 Pcs)", type: "nonveg", prices: [{ portion: "Single", price: 190 }] },
+                    { name: "Mutton (1 Pc) Paratha (2 Pcs)", type: "nonveg", prices: [{ portion: "Single", price: 120 }] }
+                ]
+            },
+            {
+                category: "Chicken Specials", id: "chicken-special", icon: "fa-utensils",
+                items: [
+                    { name: "Chicken Curry (2 Pcs)", type: "nonveg", prices: [{ portion: "Single", price: 110 }] },
+                    { name: "Chicken Curry (2 Pcs) Rice", type: "nonveg", prices: [{ portion: "Single", price: 140 }] },
+                    { name: "Chicken Curry (2 Pcs) Roti (4 Pcs)", type: "nonveg", prices: [{ portion: "Single", price: 150 }] },
+                    { name: "Chicken (1 Pc) Paratha (2 Pcs)", type: "nonveg", prices: [{ portion: "Single", price: 100 }] }
+                ]
+            },
+            {
+                category: "Fish Special", id: "fish-dishes", icon: "fa-fish",
+                items: [
+                    { name: "Fish Fry (2 Pcs)", type: "nonveg", prices: [{ portion: "Single", price: 80 }] },
+                    { name: "Fish Gravy (2 Pcs)", type: "nonveg", prices: [{ portion: "Single", price: 90 }] },
+                    { name: "Fish Curry (2 Pcs) Rice", type: "nonveg", prices: [{ portion: "Single", price: 120 }] },
+                    { name: "Fish Curry (2 Pcs) Roti (4 Pcs)", type: "nonveg", prices: [{ portion: "Single", price: 140 }] }
+                ]
+            },
+            {
+                category: "Egg Dishes", id: "egg-dishes", icon: "fa-egg",
+                items: [
+                    { name: "Egg Curry (2 Pcs)", type: "egg", prices: [{ portion: "Single", price: 60 }] },
+                    { name: "Egg Curry (2 Pcs) Rice", type: "egg", prices: [{ portion: "Single", price: 90 }] },
+                    { name: "Egg Curry (2 Pcs) Roti (4 Pcs)", type: "egg", prices: [{ portion: "Single", price: 100 }] },
+                    { name: "Egg Boil or Omelette (2 Pcs)", type: "egg", prices: [{ portion: "Single", price: 40 }] },
+                    { name: "Egg Masala (2 Pcs)", type: "egg", prices: [{ portion: "Single", price: 80 }] },
+                    { name: "Egg Butter Masala", type: "egg", prices: [{ portion: "Single", price: 90 }] },
+                    { name: "Egg Bhujiya Masala", type: "egg", prices: [{ portion: "Single", price: 70 }] }
+                ]
+            },
+            {
+                category: "Snacks & Sandwich", id: "snacks-sandwich", icon: "fa-burger",
+                items: [
+                    { name: "Paneer Pakoda", type: "veg", prices: [{ portion: "Half", price: 100 }, { portion: "Full", price: 190 }] },
+                    { name: "Chicken Pakoda B/L", type: "nonveg", prices: [{ portion: "Half", price: 120 }, { portion: "Full", price: 230 }] },
+                    { name: "Chicken Pakoda Bone", type: "nonveg", prices: [{ portion: "Half", price: 110 }, { portion: "Full", price: 210 }] },
+                    { name: "Chicken Dry Fry", type: "nonveg", prices: [{ portion: "Half", price: 110 }, { portion: "Full", price: 210 }] },
+                    { name: "Chicken Loli Pop", type: "nonveg", prices: [{ portion: "Half", price: 80 }, { portion: "Full", price: 160 }] },
+                    { name: "Butter Tost", type: "veg", prices: [{ portion: "Single", price: 50 }] },
+                    { name: "Veg Sandwich", type: "veg", prices: [{ portion: "Single", price: 60 }] },
+                    { name: "Paneer Sandwich", type: "veg", prices: [{ portion: "Single", price: 70 }] },
+                    { name: "Chicken Sandwich", type: "nonveg", prices: [{ portion: "Single", price: 80 }] },
+                    { name: "Bread Omlet (Double Egg)", type: "egg", prices: [{ portion: "Single", price: 60 }] }
+                ]
+            },
+            {
+                category: "Masala Gravies", id: "masala-curries", icon: "fa-pepper-hot",
+                items: [
+                    { name: "Chicken Tikka Masala", type: "nonveg", prices: [{ portion: "Full", price: 430 }] },
+                    { name: "Chicken Tikka Butter Masala", type: "nonveg", prices: [{ portion: "Half", price: 250 }, { portion: "Full", price: 430 }] },
+                    { name: "Chicken Murg Masala", type: "nonveg", prices: [{ portion: "Full", price: 430 }] },
+                    { name: "Chicken Masala", type: "nonveg", prices: [{ portion: "Half", price: 140 }, { portion: "Full", price: 260 }] },
+                    { name: "Chicken Butter Masala", type: "nonveg", prices: [{ portion: "Half", price: 130 }, { portion: "Full", price: 250 }] },
+                    { name: "Chicken Curry", type: "nonveg", prices: [{ portion: "Half", price: 110 }, { portion: "Full", price: 220 }] },
+                    { name: "Chicken Handi", type: "nonveg", prices: [{ portion: "Half", price: 270 }, { portion: "Full", price: 500 }] },
+                    { name: "Chicken Dehati", type: "nonveg", prices: [{ portion: "Half", price: 270 }, { portion: "Full", price: 500 }] },
+                    { name: "Paneer Butter Masala", type: "veg", prices: [{ portion: "Half", price: 120 }, { portion: "Full", price: 240 }] },
+                    { name: "Paneer Masala", type: "veg", prices: [{ portion: "Half", price: 100 }, { portion: "Full", price: 200 }] },
+                    { name: "Mushroom Masala", type: "veg", prices: [{ portion: "Half", price: 110 }, { portion: "Full", price: 220 }] },
+                    { name: "Mix Veg", type: "veg", prices: [{ portion: "Half", price: 70 }, { portion: "Full", price: 140 }] },
+                    { name: "Aalu Jira Bhujiya", type: "veg", prices: [{ portion: "Half", price: 50 }, { portion: "Full", price: 100 }] }
+                ]
+            },
+            {
+                category: "Rolls Corner", id: "rolls-corner", icon: "fa-scroll",
+                items: [
+                    { name: "Veg Roll", type: "veg", prices: [{ portion: "Single", price: 40 }] },
+                    { name: "Paneer Roll", type: "veg", prices: [{ portion: "Single", price: 60 }] },
+                    { name: "Egg Roll", type: "egg", prices: [{ portion: "Single", price: 50 }] },
+                    { name: "Chicken Roll", type: "nonveg", prices: [{ portion: "Single", price: 60 }] },
+                    { name: "Chicken Egg Roll", type: "nonveg", prices: [{ portion: "Single", price: 70 }] }
+                ]
+            },
+            {
+                category: "Chowmein & Noodles", id: "chowmein-noodles", icon: "fa-bowl-food",
+                items: [
+                    { name: "Veg Chowmein", type: "veg", prices: [{ portion: "Half", price: 60 }, { portion: "Full", price: 110 }] },
+                    { name: "Paneer Chowmein", type: "veg", prices: [{ portion: "Half", price: 90 }, { portion: "Full", price: 170 }] },
+                    { name: "Egg Chowmein", type: "egg", prices: [{ portion: "Half", price: 70 }, { portion: "Full", price: 130 }] },
+                    { name: "Chicken Chowmein", type: "nonveg", prices: [{ portion: "Half", price: 90 }, { portion: "Full", price: 170 }] }
+                ]
+            },
+            {
+                category: "Chilli & Manchurian Starters", id: "chilli-starters", icon: "fa-pepper-hot",
+                items: [
+                    { name: "Veg Chilli", type: "veg", prices: [{ portion: "Half", price: 70 }, { portion: "Full", price: 120 }] },
+                    { name: "Paneer Chilli", type: "veg", prices: [{ portion: "Half", price: 100 }, { portion: "Full", price: 190 }] },
+                    { name: "Chicken Chilli", type: "nonveg", prices: [{ portion: "Half", price: 100 }, { portion: "Full", price: 190 }] },
+                    { name: "Chicken Manchurian", type: "nonveg", prices: [{ portion: "Half", price: 110 }, { portion: "Full", price: 200 }] }
+                ]
+            },
+            {
+                category: "Soup & Rice", id: "soup-rice", icon: "fa-mug-hot",
+                items: [
+                    { name: "Veg Soup", type: "veg", prices: [{ portion: "Single", price: 50 }] },
+                    { name: "Chicken Soup", type: "nonveg", prices: [{ portion: "Single", price: 60 }] },
+                    { name: "Veg Rice", type: "veg", prices: [{ portion: "Half", price: 60 }, { portion: "Full", price: 110 }] },
+                    { name: "Chicken Fry Rice", type: "nonveg", prices: [{ portion: "Half", price: 90 }, { portion: "Full", price: 170 }] }
+                ]
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('jh_cart') || '[]');
+        let orderHistory = JSON.parse(localStorage.getItem('jh_history') || '[]');
+        let currentDietFilter = 'all';
+        let orderType = 'Delivery', paymentType = 'COD';
+
+        const firebaseConfig = { apiKey: "AIzaSyABonDtLqd8nZnCJ--KhGWjjrV6uHytFv4", authDomain: "hot-fresh-jharkhand-hotel.firebaseapp.com", projectId: "hot-fresh-jharkhand-hotel" };
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        window.onload = () => {
+            renderCategoryStrip();
+            renderMenu();
+            updateCartInterface();
+            checkUserSession();
+            checkRestaurantLiveStatus();
+        };
+
+        function renderCategoryStrip() {
+            let html = `<button class="cat-chip active" onclick="scrollSection('all', this)"><i class="fas fa-border-all"></i> All</button>`;
+            FULL_MENU.forEach(cat => {
+                html += `<button class="cat-chip" onclick="scrollSection('${cat.id}', this)"><i class="fas ${cat.icon}"></i> ${cat.category.split(',')[0]}</button>`;
+            });
+            document.getElementById('categoryStrip').innerHTML = html;
+        }
+
+        function scrollSection(secId, btn) {
+            document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            if (secId === 'all') { window.scrollTo({ top: 350, behavior: 'smooth' }); return; }
+            document.getElementById(secId)?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function renderMenu(searchTerm = '') {
+            let html = '';
+            FULL_MENU.forEach(cat => {
+                const matchedItems = cat.items.filter(item => {
+                    const matchesSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
+                    let matchesDiet = true;
+                    if (currentDietFilter === 'veg') matchesDiet = (item.type === 'veg');
+                    else if (currentDietFilter === 'nonveg') matchesDiet = (item.type === 'nonveg' || item.type === 'egg');
+                    return matchesSearch && matchesDiet;
+                });
+
+                if (matchedItems.length > 0) {
+                    html += `<div class="category-section" id="${cat.id}"><div class="category-title-bar"><h2><i class="fas ${cat.icon}"></i> ${cat.category}</h2><span class="item-count-badge">${matchedItems.length} items</span></div><div class="food-grid">`;
+                    matchedItems.forEach(item => {
+                        const dietClass = item.type === 'veg' ? 'veg' : (item.type === 'egg' ? 'egg' : 'nonveg');
+                        html += `
+                            <div class="food-card">
+                                <div>
+                                    <div class="card-top"><span class="indicator ${dietClass}"></span></div>
+                                    <div class="item-name">${item.name}</div>
+                                    <div class="item-tagline">Fresh & Hygienic</div>
+                                </div>
+                                <div>
+                                    <div class="pricing-box">
+                        `;
+                        item.prices.forEach(p => {
+                            html += `<div class="price-col"><span class="portion-name">${p.portion}</span><span class="portion-price">₹${p.price}</span></div>`;
+                        });
+                        html += `</div><div class="card-btns-row">`;
+                        item.prices.forEach(p => {
+                            html += `<button class="btn-add-item" onclick="addItemToCart('${item.name.replace(/'/g, "\\'")}', '${p.portion}', ${p.price}, '${item.type}')"><i class="fas fa-plus"></i> ${p.portion} (₹${p.price})</button>`;
+                        });
+                        html += `</div></div></div>`;
+                    });
+                    html += `</div></div>`;
+                }
+            });
+            document.getElementById('menuFoodContainer').innerHTML = html;
+        }
+
+        function handleSearchFilter() { renderMenu(document.getElementById('searchInput').value.trim()); }
+        function setDietFilter(type, btn) {
+            currentDietFilter = type;
+            document.querySelectorAll('.diet-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            handleSearchFilter();
+        }
+
+        function addItemToCart(name, portion, price, type) {
+            cart.push({ name, portion, price, type, qty: 1 });
+            localStorage.setItem('jh_cart', JSON.stringify(cart));
+            updateCartInterface();
+            showToast('Item added to cart!');
+        }
+
+        function adjustQty(index, change) {
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            localStorage.setItem('jh_cart', JSON.stringify(cart));
+            updateCartInterface();
+        }
+
+        function updateCartInterface() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            document.getElementById('navCartCount').innerText = totalQty;
+            document.getElementById('mobileBarItems').innerText = `${totalQty} Items`;
+            document.getElementById('mobileBarTotal').innerText = `₹${subtotal}`;
+
+            if (cart.length === 0) {
+                document.getElementById('cartDrawerBody').innerHTML = '<p style="text-align:center; padding:20px; color:var(--text-muted);">Cart is empty</p>';
+                document.getElementById('cartDrawerFooter').style.display = 'none';
+                document.getElementById('mobileBottomBar').style.display = 'none';
+            } else {
+                document.getElementById('cartDrawerFooter').style.display = 'block';
+                document.getElementById('mobileBottomBar').style.display = 'flex';
+                let html = `<div style="font-weight:800; margin-bottom:10px;">Selected Dishes (${totalQty})</div>`;
+                cart.forEach((i, idx) => {
+                    html += `
+                        <div class="cart-item-row">
+                            <div><h4 style="font-size:13px; font-weight:700;">${i.name}</h4><p style="font-size:11px; color:var(--text-muted);">${i.portion} • ₹${i.price}</p></div>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <div class="qty-stepper"><button class="qty-btn" onclick="adjustQty(${idx}, -1)">-</button><span style="font-size:12px; font-weight:800;">${i.qty}</span><button class="qty-btn" onclick="adjustQty(${idx}, 1)">+</button></div>
+                                <span style="font-weight:800; font-size:13px;">₹${i.price * i.qty}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                    <div class="checkout-form-section" style="margin-top:12px;">
+                        <div class="order-type-chips">
+                            <div class="chip-option ${orderType === 'Delivery' ? 'selected' : ''}" onclick="selectOrderType('Delivery', this)"><i class="fas fa-motorcycle"></i> Home Delivery</div>
+                            <div class="chip-option ${orderType === 'Takeaway' ? 'selected' : ''}" onclick="selectOrderType('Takeaway', this)"><i class="fas fa-box-open"></i> Takeaway</div>
+                        </div>
+                        <div class="form-group"><label>Customer Name*</label><input type="text" id="orderCustName" class="form-control" value="${localStorage.getItem('current_customer') || ''}" placeholder="Your name"></div>
+                        <div class="form-group"><label>Phone Number*</label><input type="tel" id="orderCustPhone" class="form-control" placeholder="Phone"></div>
+                        <div class="form-group" id="addressGroup" style="${orderType === 'Takeaway' ? 'display:none;' : ''}"><label>Delivery Address*</label><textarea id="orderCustAddress" class="form-control" rows="2" placeholder="Full address..."></textarea></div>
+                        <div class="form-group"><label>🍳 Cooking Instructions (Special Notes)</label><input type="text" id="orderInstructions" class="form-control" placeholder="e.g. Less spicy"></div>
+                        
+                        <div class="payment-type-chips" style="margin-top:10px;">
+                            <div class="chip-option ${paymentType === 'COD' ? 'selected' : ''}" onclick="selectPaymentType('COD', this)"><i class="fas fa-money-bill-wave"></i> Cash on Del.</div>
+                            <div class="chip-option ${paymentType === 'UPI' ? 'selected' : ''}" onclick="selectPaymentType('UPI', this)"><i class="fas fa-qrcode"></i> UPI QR / Online</div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('cartDrawerBody').innerHTML = html;
+                document.getElementById('billSubtotal').innerText = `₹${subtotal}`;
+                document.getElementById('billGrandTotal').innerText = `₹${subtotal}`;
+            }
+        }
+
+        function selectOrderType(type, el) {
+            orderType = type;
+            document.querySelectorAll('.order-type-chips .chip-option').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('addressGroup').style.display = type === 'Takeaway' ? 'none' : 'block';
+        }
+
+        function selectPaymentType(type, el) {
+            paymentType = type;
+            document.querySelectorAll('.payment-type-chips .chip-option').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function toggleCartDrawer() { document.getElementById('cartDrawer').classList.toggle('active'); document.getElementById('drawerOverlay').classList.toggle('active'); }
+        function openAuthModal() { document.getElementById('authModal').classList.add('active'); }
+        function closeAuthModal() { document.getElementById('authModal').classList.remove('active'); }
+        function toggleSupportModal() { document.getElementById('supportModal').classList.toggle('active'); }
+
+        function switchAuthMode(mode) {
+            if(mode === 'register') {
+                document.getElementById('loginFormSection').style.display = 'none';
+                document.getElementById('registerFormSection').style.display = 'block';
+                document.getElementById('authTitle').innerText = 'Customer Register';
+            } else {
+                document.getElementById('loginFormSection').style.display = 'block';
+                document.getElementById('registerFormSection').style.display = 'none';
+                document.getElementById('authTitle').innerText = 'Customer Login';
+            }
+        }
+
+        function handleCustomerRegister() {
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+            if(!name || !phone || !pass) { alert('Fill all fields'); return; }
+            let users = JSON.parse(localStorage.getItem('hotel_customers') || '[]');
+            users.push({ name, phone, pass });
+            localStorage.setItem('hotel_customers', JSON.stringify(users));
+            localStorage.setItem('current_customer', name);
+            showToast('Registered successfully!');
+            closeAuthModal();
+            checkUserSession();
+        }
+
+        function handleCustomerLogin() {
+            const input = document.getElementById('loginInputId').value.trim();
+            const pass = document.getElementById('loginInputPass').value.trim();
+            let users = JSON.parse(localStorage.getItem('hotel_customers') || '[]');
+            const user = users.find(u => u.phone === input && u.pass === pass);
+            if(user) {
+                localStorage.setItem('current_customer', user.name);
+                showToast(`Welcome back, ${user.name}!`);
+                closeAuthModal();
+                checkUserSession();
+            } else { alert('Invalid credentials!'); }
+        }
+
+        function checkUserSession() {
+            const activeUser = localStorage.getItem('current_customer');
+            const authBtn = document.getElementById('navAuthBtn');
+            if(activeUser) {
+                authBtn.innerHTML = `<i class="fas fa-user-check" style="color:#16A34A;"></i> ${activeUser}`;
+                authBtn.onclick = () => { if(confirm("Logout?")) { localStorage.removeItem('current_customer'); location.reload(); } };
+            }
+        }
+
+        function sendAiSupportQuery() {
+            const input = document.getElementById('supportMsgInput');
+            const msg = input.value.trim().toLowerCase();
+            if(!msg) return;
+
+            const chatBody = document.getElementById('supportChatBody');
+            chatBody.innerHTML += `<div style="background:#E2E8F0; padding:8px; border-radius:8px; font-size:12px; align-self:flex-end;">${input.value}</div>`;
+            
+            let aiReply = "";
+            let needsDirectCall = false;
+
+            if(msg.includes('delivery') || msg.includes('time') || msg.includes('kab tak')) {
+                aiReply = "AI: सामान्यतः डिलीवरी में 30-40 मिनट का समय लगता है।";
+            } else {
+                aiReply = "AI इस सवाल का जवाब देने में असमर्थ है। कृपया सीधे कॉल करें।";
+                needsDirectCall = true;
+            }
+
+            let chats = JSON.parse(localStorage.getItem('jh_support_chats') || '[]');
+            chats.push({ sender: localStorage.getItem('current_customer') || 'Guest', message: input.value, aiReply, needsCall: needsDirectCall, time: new Date().toLocaleTimeString() });
+            localStorage.setItem('jh_support_chats', JSON.stringify(chats));
+
+            setTimeout(() => {
+                let replyHtml = `<div style="background:white; padding:8px; border-radius:8px; font-size:12px; border:1px solid var(--border-color);">${aiReply}`;
+                if(needsDirectCall) {
+                    replyHtml += `<br><br><a href="tel:9386166660" style="background:#EF4444; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-weight:bold; display:inline-block;"><i class="fas fa-phone-alt"></i> Call Now</a>`;
+                }
+                replyHtml += `</div>`;
+                chatBody.innerHTML += replyHtml;
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 500);
+
+            input.value = '';
+        }
+
+        function processOrder(mode) {
+            const name = document.getElementById('orderCustName')?.value.trim();
+            const phone = document.getElementById('orderCustPhone')?.value.trim();
+            const address = orderType === 'Delivery' ? document.getElementById('orderCustAddress')?.value.trim() : 'Takeaway';
+            const instructions = document.getElementById('orderInstructions')?.value.trim() || 'None';
+
+            if(!name || !phone || (orderType === 'Delivery' && !address)) { alert('Please fill required details!'); return; }
+
+            const grandTotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            const orderId = "JH-" + Math.floor(100000 + Math.random() * 900000);
+            const orderTimestamp = new Date().toLocaleString('en-IN');
+            
+            const orderRecord = { orderId, timestamp: orderTimestamp, customer: { name, phone, address }, items: [...cart], grandTotal, instructions, status: 'Pending', paymentType };
+
+            db.collection("orders").doc(orderId).set(orderRecord).catch(e => console.log(e));
+            orderHistory.unshift(orderRecord);
+            localStorage.setItem('jh_history', JSON.stringify(orderHistory));
+
+            showDigitalInvoice(orderRecord);
+            if(mode === 'whatsapp') {
+                window.open(`https://wa.me/919386166660?text=New%20Order%20%23${orderId}%0AInstructions:%20${encodeURIComponent(instructions)}`, '_blank');
+            }
+            cart = [];
+            localStorage.setItem('jh_cart', JSON.stringify(cart));
+            updateCartInterface();
+            toggleCartDrawer();
+        }
+
+        function showDigitalInvoice(order) {
+            document.getElementById('invoiceMeta').innerHTML = `<b>Order ID:</b> #${order.orderId}<br><b>Time:</b> ${order.timestamp}`;
+            let html = '';
+            order.items.forEach(i => { html += `<tr><td>${i.name} (${i.portion})</td><td style="text-align:center;">${i.qty}</td><td style="text-align:right;">₹${i.price * i.qty}</td></tr>`; });
+            document.getElementById('invoiceTableBody').innerHTML = html;
+            document.getElementById('invoiceGrandTotal').innerText = `₹${order.grandTotal}`;
+            
+            const qrDiv = document.getElementById('dynamicUpiQr');
+            qrDiv.innerHTML = '';
+            new QRCode(qrDiv, { text: `upi://pay?pa=9386166660@upi&pn=Hotel&am=${order.grandTotal}`, width: 120, height: 120 });
+            document.getElementById('invoiceModal').classList.add('active');
+        }
+
+        function closeInvoiceModal() { document.getElementById('invoiceModal').classList.remove('active'); }
+
+        function openOrderHistoryModal() {
+            let container = document.getElementById('orderHistoryContainer');
+            container.innerHTML = orderHistory.length === 0 ? '<p style="text-align:center; color:var(--text-muted);">No past orders</p>' : orderHistory.map(o => `<div style="background:var(--bg-main); padding:10px; border-radius:8px; font-size:12px;"><b>#${o.orderId}</b> - ₹${o.grandTotal} (${o.status})</div>`).join('');
+            document.getElementById('historyModal').classList.add('active');
+        }
+        function closeOrderHistoryModal() { document.getElementById('historyModal').classList.remove('active'); }
+
+        function checkRestaurantLiveStatus() {
+            let settings = JSON.parse(localStorage.getItem('restaurant_settings') || '{"mode": "auto"}');
+            let isOpen = settings.mode === 'manual_open' || (settings.mode !== 'manual_closed' && new Date().getHours() >= 10);
+            document.getElementById('restaurantClosedBanner').style.display = isOpen ? 'none' : 'block';
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toastBox');
+            document.getElementById('toastMessage').innerText = msg;
+            t.classList.add('active');
+            setTimeout(() => t.classList.remove('active'), 2500);
+        }
+    </script>
+</body>
+</html>
